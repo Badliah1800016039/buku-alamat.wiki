@@ -175,15 +175,65 @@ Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil 
 ### Menambahkan Data Baru
 ***
 
-![12 1](https://user-images.githubusercontent.com/62325591/80097982-57a15180-8596-11ea-8495-b067df995509.png)
-
 Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
 
 buka file tambah-alamat.component.ts.
 
+MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Kemudian buka file tambah-alamat.component.html dan sesuaikan kode menjadi seperti gambar di bawah ini :
+
+![12 1](https://user-images.githubusercontent.com/62325591/80097982-57a15180-8596-11ea-8495-b067df995509.png)
+
+Kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yaitu menggunakan FormBuilde Penyimpanan diletakkan pada tombol pada saat di klik yaitu dengan menjalankan fungsi simpan(data). Kemudian tambahkan modul Form pada app.module.ts. yaitu import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+Membuat List Daftar Alamat Otomatis Diperbarui Buka file app.compponent.ts maka tambahkan dialog dengan perintah this.dialogRef.close(true);
+
+### Menampilkan data
+***
+Buka dialog detail data pada file app.component.html.
+Kemudian buka file app.component.ts dan tambahkan Atribut data:item pada object dialogRef yang akan mengirimkan data item ke komponen dialog detail data.
+
+Lalu bukalah file pada file detail-alamat.component.ts dan sesuaikan kode seperti gambar berikut :
+
 ![13 1](https://user-images.githubusercontent.com/62325591/80097991-596b1500-8596-11ea-9c69-a1614eec43ca.png)
+
+Selanjutnya buka file detail-alamat.component.html, seperti gambar di bawah ini :
+
 ![13 2](https://user-images.githubusercontent.com/62325591/80097995-5b34d880-8596-11ea-9ecf-54f9d252101c.png)
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data dan nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+### Memperbarui Data
+***
+
+Sesuaikan file tambah-alamat.component.ts menjadi seperti gambar di bawah ini :
+
 ![14 1](https://user-images.githubusercontent.com/62325591/80098005-5d973280-8596-11ea-98a0-1ea6006bfc8e.png)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Lalu jangan lupa memodifikasi file app.component.ts untuk fungsi buatAlamat()agar fungsi simpan(data) memiliki dua fungsi.
+
+### Menghapus Data
+***
+
+Untuk menambahkan fungsi menghapus data, maka buka file app.component.ts. dan sesuaikan pada gambar di bawah ini :
+
 ![15 1](https://user-images.githubusercontent.com/62325591/80098012-612ab980-8596-11ea-8269-28fe3f927637.png)
+
+Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data pada file app.component.html
+
+### Mendidtribusikan Aplikasi ke Website
+***
+
+Pertama buka cmd lalu tuliskan perintah sebagai berikut :
+
+ng build --base-href ./
+
+
 ![16 1](https://user-images.githubusercontent.com/62325591/80098014-6425aa00-8596-11ea-9a0b-3e3f1815286d.png)
+
+Maka Perintah tersebut akan menciptkan dist pada proyek Angula
+
 ![16 2](https://user-images.githubusercontent.com/62325591/80098021-66880400-8596-11ea-8b15-e99a7cdbf1c1.png)
+
+Kemudian jangan lupa pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat
