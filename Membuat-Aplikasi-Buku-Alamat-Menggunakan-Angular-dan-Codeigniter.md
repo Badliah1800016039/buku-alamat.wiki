@@ -237,3 +237,5 @@ Maka Perintah tersebut akan menciptkan dist pada proyek Angula
 ![16 2](https://user-images.githubusercontent.com/62325591/80098021-66880400-8596-11ea-8b15-e99a7cdbf1c1.png)
 
 Kemudian jangan lupa pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat
+
+![16 3](https://user-images.githubusercontent.com/62325591/80105582-fd5abd80-85a2-11ea-8722-745f4c2eede4.png)
